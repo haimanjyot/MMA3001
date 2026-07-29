@@ -1,0 +1,20 @@
+graph TD
+    A[Start] --> B{A is m x n, B is n x p?}
+    B -- Yes --> C[Get m, n, p from A and B dimensions]
+    B -- No --> E{Error: Incompatible dimensions}
+
+    C --> F["Initialize result matrix C with zeros (m x p)"]
+
+    F --> G{For i from 0 to m-1}
+    G -- True --> H{For j from 0 to p-1}
+    G -- False --> M[Return C]
+
+    H -- True --> I[Initialize s = 0]
+    H -- False --> G
+
+    I --> J{For k from 0 to n-1}
+    J -- True --> K["s = s + A[i][k] * B[k][j]"]
+    J -- False --> L["C[i][j] = s"]
+
+    K --> J
+    L --> H
